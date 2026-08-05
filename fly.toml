@@ -1,0 +1,21 @@
+# Fly.io alternative. Pair with: fly postgres create && fly postgres attach
+app = "pathai-api"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[http_service.checks]]
+  path = "/health"
+  interval = "30s"
+  timeout = "5s"
+
+[env]
+  PATHAI_CORS_ORIGIN_REGEX = "https://.*\\.vercel\\.app"

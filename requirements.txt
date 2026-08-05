@@ -1,0 +1,18 @@
+# Phase 1 dependencies. Kept in sync with pyproject.toml [project.dependencies].
+fastapi>=0.115
+uvicorn[standard]>=0.30
+sqlalchemy>=2.0
+alembic>=1.13
+psycopg[binary]>=3.2
+tree-sitter>=0.23
+tree-sitter-python>=0.23
+tree-sitter-typescript>=0.23
+networkx>=3.3
+
+# Phase 2: embeddings + hybrid retrieval
+voyageai>=0.3
+pgvector>=0.3
+python-dotenv>=1.0
+
+# Phase 3: answering agent
+anthropic>=0.60

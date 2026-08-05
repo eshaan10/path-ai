@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+html, body { height: 100%; }
+body {
+  @apply bg-ink-950 text-slate-200 antialiased;
+  background-image:
+    radial-gradient(900px 500px at 12% -10%, rgba(52,224,138,0.10), transparent 60%),
+    radial-gradient(700px 400px at 100% 0%, rgba(52,224,138,0.06), transparent 55%);
+  background-attachment: fixed;
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { @apply bg-ink-700 rounded-full; }
+::-webkit-scrollbar-thumb:hover { @apply bg-ink-600; }
+
+@layer components {
+  .panel { @apply bg-ink-900/70 border border-ink-700 rounded-xl backdrop-blur-sm; }
+  .btn-accent {
+    @apply bg-acid-500 text-ink-950 font-semibold rounded-lg px-4 py-2
+           hover:bg-acid-400 disabled:opacity-40 disabled:cursor-not-allowed
+           transition-colors shadow-glow-soft;
+  }
+  .btn-ghost {
+    @apply border border-ink-700 text-slate-300 rounded-lg px-3 py-1.5 text-sm
+           hover:border-acid-600 hover:text-acid-400 transition-colors;
+  }
+  .input-dark {
+    @apply w-full bg-ink-850 border border-ink-700 rounded-lg px-4 py-3
+           text-slate-100 placeholder:text-slate-500 outline-none
+           focus:border-acid-600 focus:ring-1 focus:ring-acid-600/50 transition;
+  }
+  /* Inline citation chip inside an answer. */
+  .citation-chip {
+    @apply inline-flex items-center gap-1 font-mono text-[11px] leading-none
+           px-1.5 py-1 rounded border align-baseline transition-colors cursor-pointer
+           bg-acid-500/10 border-acid-600/40 text-acid-400 hover:bg-acid-500/20 hover:border-acid-500;
+  }
+  /* Deliberately NOT the same treatment as a normal citation. */
+  .citation-chip-low {
+    @apply bg-warn-500/10 border-warn-500/50 text-warn-400
+           hover:bg-warn-500/20 hover:border-warn-400;
+  }
+}

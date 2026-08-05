@@ -1,0 +1,25 @@
+services:
+  postgres:
+    # postgres:15 plus the pgvector extension, needed for embedding storage.
+    # Same PG major version, so an existing data volume carries over unchanged.
+    image: pgvector/pgvector:pg15
+    container_name: pathai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: pathai
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pathai_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # Lets `docker compose up -d --wait` block until the DB actually accepts
+      # connections, rather than just until the container starts.
+      test: ["CMD-SHELL", "pg_isready -U postgres -d pathai"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pathai_pgdata:

@@ -1,0 +1,22 @@
+# Render blueprint: FastAPI service + managed Postgres with pgvector.
+services:
+  - type: web
+    name: pathai-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase: { name: pathai-db, property: connectionString }
+      - key: VOYAGE_API_KEY
+        sync: false          # set in the Render dashboard
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: PATHAI_CORS_ORIGINS
+        sync: false          # e.g. https://pathai.vercel.app
+      - key: PATHAI_CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+
+databases:
+  - name: pathai-db
+    postgresMajorVersion: "16"   # pgvector is available on Render PG 16
